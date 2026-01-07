@@ -1,4 +1,5 @@
 import UIKit
+import Presentation
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -11,7 +12,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
-//        window?.rootViewController = vc
+        window?.rootViewController = SearchViewController()
         window?.makeKeyAndVisible()
     }
 }
