@@ -13,7 +13,13 @@ extension NetworkServiceType {
         }
     }
     
-    var query: [String: String] {
+    var method: HTTPMethod {
+        switch self {
+        case .fetchSearchResult: .get
+        }
+    }
+    
+    var queryParameters: [String: String]? {
         switch self {
         case .fetchSearchResult(let keyword):
             [
@@ -24,6 +30,18 @@ extension NetworkServiceType {
                 "lang": "ko_kr",
                 "limit": "10",
             ]
+        }
+    }
+    
+    var body: Encodable? {
+        switch self {
+        case .fetchSearchResult: nil
+        }
+    }
+    
+    var header: [String: String]? {
+        switch self {
+        case .fetchSearchResult: ["Content-Type": "application/json"]
         }
     }
 }
