@@ -28,7 +28,7 @@ public struct SoftwareEntity {
         self.screenshotUrls = screenshotUrls
         self.ipadScreenshotUrls = ipadScreenshotUrls
     }
-    
+
     let appIcon: String
     let name: String
     let appRatingStar: Float
@@ -43,4 +43,3 @@ public struct SoftwareEntity {
     let screenshotUrls: [String]
     let ipadScreenshotUrls: [String]
 }
-

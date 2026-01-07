@@ -22,7 +22,7 @@ struct SoftwareDTO: Codable {
     let releaseNotes: String
     let screenshotUrls: [String]
     let ipadScreenshotUrls: [String]
-    
+
     func toEntity() -> SoftwareEntity {
         SoftwareEntity(
             appIcon: artworkUrl512,
