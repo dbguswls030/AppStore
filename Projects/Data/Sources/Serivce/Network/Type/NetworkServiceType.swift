@@ -9,7 +9,7 @@ extension NetworkServiceType {
     
     var path: String {
         switch self {
-        case .fetchSearchResult: "/path"
+        case .fetchSearchResult: "/search"
         }
     }
     

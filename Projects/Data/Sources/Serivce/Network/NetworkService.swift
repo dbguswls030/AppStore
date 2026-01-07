@@ -33,8 +33,12 @@ final class NetworkService {
             }
         }
         
-        let (data, response) = try await URLSession.shared.data(from: url)
-        guard let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) else {
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw NetworkError.networkError
+        }
+        
+        guard (200..<300).contains(httpResponse.statusCode) else {
             throw NetworkError.networkError
         }
 
