@@ -1,7 +1,7 @@
 import UIKit
 
-final public class SearchViewController: UIViewController {
-    public override func viewDidLoad() {
+final class SearchViewController: UIViewController {
+    override func viewDidLoad() {
         super.viewDidLoad()
         print("Hello, world!")
     }
