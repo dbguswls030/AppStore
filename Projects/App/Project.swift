@@ -13,13 +13,13 @@ let project = Project(
                     "LSApplicationCategoryType": "public.app-category.photo-video",
                     "UIUserInterfaceStyle": "Light",
                     "CFBundleShortVersionString": "1.0.0",
-                    "CFBundleVersion" : "1",
+                    "CFBundleVersion": "1",
                     "UISupportedInterfaceOrientations": [
                         "UIInterfaceOrientationPortrait"
                     ],
                     "UILaunchStoryboardName": "LaunchScreen.storyboard",
 //                    "CFBundleIconName" : "AppIcon",
-                    "ITSAppUsesNonExemptEncryption": false,
+                    "ITSAppUsesNonExemptEncryption": false
                 ]
             ),
             dependencies: [
@@ -30,7 +30,7 @@ let project = Project(
                 .project(
                     target: "Data",
                     path: "../Data"
-                ),
+                )
             ]
         )
     ]

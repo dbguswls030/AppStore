@@ -11,7 +11,7 @@ let project = Project(
                 .project(
                     target: "Domain",
                     path: "../Domain"
-                ),
+                )
             ]
         )
     ]
