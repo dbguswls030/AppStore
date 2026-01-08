@@ -1,9 +1,9 @@
 import Foundation
 
 final class DefaultSearchSoftwareUseCase: SearchSoftwareUseCase {
-    let repository: SofewareRepository
+    let repository: SoftwareRepository
 
-    init(repository: SofewareRepository) {
+    init(repository: SoftwareRepository) {
         self.repository = repository
     }
 

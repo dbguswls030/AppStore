@@ -1,9 +1,10 @@
+import Domain
 import UIKit
 
 public final class DefaultPresentationFactory: PresentationFactory {
     public init() { }
 
-    public func makePresentation() -> UIViewController {
-        SearchViewController()
+    public func makeSearchViewController(viewModel: SearchViewModel) -> UIViewController {
+        SearchViewController(viewModel: viewModel)
     }
 }
