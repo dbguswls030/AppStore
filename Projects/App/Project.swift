@@ -9,13 +9,23 @@ let project = Project(
             product: .app,
             infoPlist: .extendingDefault(
                 with: [
-                    "CFBundleDisplayName": "Owl",
-                    "LSApplicationCategoryType": "public.app-category.photo-video",
+                    "CFBundleDisplayName": "AppStore",
                     "UIUserInterfaceStyle": "Light",
                     "CFBundleShortVersionString": "1.0.0",
                     "CFBundleVersion": "1",
                     "UISupportedInterfaceOrientations": [
                         "UIInterfaceOrientationPortrait"
+                    ],
+                    "UIApplicationSceneManifest": [
+                        "UIApplicationSupportsMultipleScenes": false,
+                        "UISceneConfigurations": [
+                            "UIWindowSceneSessionRoleApplication": [
+                                [
+                                    "UISceneConfigurationName": "Default Configuration",
+                                    "UISceneDelegateClassName": "$(PRODUCT_MODULE_NAME).SceneDelegate"
+                                ]
+                            ]
+                        ]
                     ],
                     "UILaunchStoryboardName": "LaunchScreen.storyboard",
 //                    "CFBundleIconName" : "AppIcon",

@@ -15,15 +15,6 @@ final class SearchViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
         print("Hello, world!")
-        Task {
-            do {
-                let result = try await viewModel.search(keyword: "카카오")
-                print(result)
-            } catch {
-                print(error)
-            }
-        }
     }
 }
