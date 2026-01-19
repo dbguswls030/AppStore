@@ -15,6 +15,6 @@ final class SearchViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        print("Hello, world!")
+        view.backgroundColor = .yellow
     }
 }

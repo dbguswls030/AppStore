@@ -4,11 +4,10 @@ import UIKit
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
-    let presentationFactory: PresentationFactory
-    let diContainer: DIContainer
+    private let diContainer: DIContainer
+    private var appCoordinator: AppCoordinator?
 
     override init() {
-        presentationFactory = DefaultPresentationFactory()
         diContainer = DefaultDIContainer()
     }
 
@@ -18,9 +17,15 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         options connectionOptions: UIScene.ConnectionOptions
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: windowScene)
+        self.window = window
 
-        window = UIWindow(windowScene: windowScene)
-        window?.rootViewController = presentationFactory.makeSearchViewController(viewModel: diContainer.makeSearchViewModel())
-        window?.makeKeyAndVisible()
+        appCoordinator = AppCoordinator(
+            window: window,
+            diContainer: diContainer
+        )
+        appCoordinator?.start()
+
+        window.makeKeyAndVisible()
     }
 }

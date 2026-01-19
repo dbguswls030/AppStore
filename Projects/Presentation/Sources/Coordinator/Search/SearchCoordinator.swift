@@ -1,0 +1,27 @@
+import UIKit
+
+final class SearchCoordinator: Coordinator {
+    weak var parent: Coordinator?
+    var child: [Coordinator] = []
+
+    private let navigationController: UINavigationController
+    private let diContainer: DIContainer
+
+    init(
+        navigationController: UINavigationController,
+        diContainer: DIContainer
+    ) {
+        self.navigationController = navigationController
+        self.diContainer = diContainer
+    }
+
+    func start() {
+        showSearch()
+    }
+}
+private extension SearchCoordinator {
+    func showSearch() {
+        let vc = SearchViewController(viewModel: diContainer.makeSearchViewModel())
+        navigationController.setViewControllers([vc], animated: false)
+    }
+}
