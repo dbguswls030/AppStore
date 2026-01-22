@@ -29,17 +29,17 @@ public struct SoftwareEntity {
         self.ipadScreenshotUrls = ipadScreenshotUrls
     }
 
-    let appIcon: String
-    let name: String
-    let appRatingStar: Float
-    let userRatingCount: Int
-    let genres: [String]
-    let artistName: String
-    let description: String
-    let trackContentRating: String
-    let languageCodes: [String]
-    let currentVersionReleaseDate: String
-    let releaseNotes: String
-    let screenshotUrls: [String]
-    let ipadScreenshotUrls: [String]
+    public let appIcon: String
+    public let name: String
+    public let appRatingStar: Float
+    public let userRatingCount: Int
+    public let genres: [String]
+    public let artistName: String
+    public let description: String
+    public let trackContentRating: String
+    public let languageCodes: [String]
+    public let currentVersionReleaseDate: String
+    public let releaseNotes: String
+    public let screenshotUrls: [String]
+    public let ipadScreenshotUrls: [String]
 }

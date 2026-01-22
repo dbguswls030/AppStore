@@ -42,6 +42,13 @@ extension SearchViewController: View {
             .map { _ in Reactor.Action.tapBackground }
             .bind(to: reactor.action)
             .disposed(by: disposeBag)
+
+        searchView.searchController.searchBar.rx.text
+            .orEmpty
+            .map { Reactor.Action.editSearchText($0) }
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(reactor.action)
+            .disposed(by: disposeBag)
     }
 
     private func bindState(reactor: SearchViewModel) {
@@ -50,6 +57,14 @@ extension SearchViewController: View {
             .asDriver(onErrorJustReturn: false)
             .drive(searchView.searchController.rx.isActive)
             .disposed(by: disposeBag)
+
+//        reactor.state.map(\.searchedKeywords)
+//            .distinctUntilChanged()
+//            .asDriver(onErrorJustReturn: [])
+//            .drive {
+//                print($0)
+//            }
+//            .disposed(by: disposeBag)
     }
 }
 
