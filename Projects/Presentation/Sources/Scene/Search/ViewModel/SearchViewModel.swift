@@ -1,13 +1,19 @@
 import Domain
-import Foundation
 import ReactorKit
 
 final class SearchViewModel: Reactor {
-    enum Action {}
+    enum Action {
+        case tapSearchBar
+        case tapBackground
+    }
 
-    enum Mutation {}
+    enum Mutation {
+        case updateIsSearchBarFocused(Bool)
+    }
 
-    struct State {}
+    struct State {
+        var isSearchBarFocused = false
+    }
 
     var initialState: State
 
@@ -19,14 +25,22 @@ final class SearchViewModel: Reactor {
     }
 
     func mutate(action: Action) -> Observable<Mutation> {
-        .empty()
+        switch action {
+        case .tapBackground:
+            guard currentState.isSearchBarFocused != false else { return .empty() }
+            return .just(.updateIsSearchBarFocused(false))
+        case .tapSearchBar:
+            guard currentState.isSearchBarFocused != true else { return .empty() }
+            return .just(.updateIsSearchBarFocused(true))
+        }
     }
 
     func reduce(state: State, mutation: Mutation) -> State {
-        state
-    }
-
-    func search(keyword: String) async throws -> [SoftwareEntity] {
-        try await searchSoftwareUseCase.execute(keyword: keyword)
+        var newState = state
+        switch mutation {
+        case .updateIsSearchBarFocused(let value):
+            newState.isSearchBarFocused = value
+        }
+        return newState
     }
 }
