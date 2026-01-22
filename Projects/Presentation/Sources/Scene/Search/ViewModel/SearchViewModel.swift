@@ -1,11 +1,29 @@
 import Domain
 import Foundation
+import ReactorKit
 
-public final class SearchViewModel {
+final class SearchViewModel: Reactor {
+    enum Action {}
+
+    enum Mutation {}
+
+    struct State {}
+
+    var initialState: State
+
     private let searchSoftwareUseCase: SearchSoftwareUseCase
 
-    public init(searchSoftwareUseCase: SearchSoftwareUseCase) {
+    init(searchSoftwareUseCase: SearchSoftwareUseCase) {
         self.searchSoftwareUseCase = searchSoftwareUseCase
+        initialState = State()
+    }
+
+    func mutate(action: Action) -> Observable<Mutation> {
+        .empty()
+    }
+
+    func reduce(state: State, mutation: Mutation) -> State {
+        state
     }
 
     func search(keyword: String) async throws -> [SoftwareEntity] {

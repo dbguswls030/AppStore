@@ -1,3 +1,5 @@
+import Domain
+
 public protocol DIContainer {
-    func makeSearchViewModel() -> SearchViewModel
+    func makeSearchSoftwareUseCase() -> SearchSoftwareUseCase
 }

@@ -21,7 +21,8 @@ final class SearchCoordinator: Coordinator {
 }
 private extension SearchCoordinator {
     func showSearch() {
-        let vc = SearchViewController(viewModel: diContainer.makeSearchViewModel())
+        let viewModel = SearchViewModel(searchSoftwareUseCase: diContainer.makeSearchSoftwareUseCase())
+        let vc = SearchViewController(viewModel: viewModel)
         navigationController.setViewControllers([vc], animated: false)
     }
 }

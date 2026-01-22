@@ -11,9 +11,9 @@ final class DefaultDIContainer: DIContainer {
         domainFactory = DefaultDomainFactory()
     }
 
-    func makeSearchViewModel() -> SearchViewModel {
+    func makeSearchSoftwareUseCase() -> SearchSoftwareUseCase {
         let repository = dataFactory.makeDefaultSoftRepository()
         let useCase = domainFactory.makeSearchSoftwareUseCase(repository: repository)
-        return SearchViewModel(searchSoftwareUseCase: useCase)
+        return useCase
     }
 }
