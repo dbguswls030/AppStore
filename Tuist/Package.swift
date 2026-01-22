@@ -15,8 +15,8 @@ import PackageDescription
 let package = Package(
     name: "AppStore",
     dependencies: [
-        // Add your own dependencies here:
-        // .package(url: "https://github.com/Alamofire/Alamofire", from: "5.0.0"),
-        // You can read more about dependencies here: https://docs.tuist.io/documentation/tuist/dependencies
+        .package(url: "https://github.com/SnapKit/SnapKit", exact: "5.7.1"),
+        .package(url: "https://github.com/ReactorKit/ReactorKit", exact: "3.2.0"),
+        .package(url: "https://github.com/ReactiveX/RxSwift", exact: "6.9.1"),
     ]
 )

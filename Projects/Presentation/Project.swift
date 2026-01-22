@@ -11,7 +11,11 @@ let project = Project(
                 .project(
                     target: "Domain",
                     path: "../Domain"
-                )
+                ),
+                .external(name: "RxSwift"),
+                .external(name: "RxCocoa"),
+                .external(name: "SnapKit"),
+                .external(name: "ReactorKit")
             ]
         )
     ]
