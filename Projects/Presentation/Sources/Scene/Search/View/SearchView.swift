@@ -6,7 +6,7 @@ final class SearchView: UIView {
         let searchController = UISearchController(searchResultsController: nil)
         searchController.searchBar.placeholder = "게임, 웹, 스토리 등"
         searchController.searchBar.setValue("취소", forKey: "cancelButtonText")
-        searchController.obscuresBackgroundDuringPresentation = false
+        searchController.searchBar.tintColor = .systemBlue
         return searchController
     }()
 
