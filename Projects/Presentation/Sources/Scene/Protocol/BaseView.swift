@@ -1,4 +1,6 @@
-protocol BaseView {
+import UIKit
+
+protocol BaseView where Self: UIView {
     func configure()
     func setAttributes()
     func setHierarchy()

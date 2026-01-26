@@ -2,7 +2,7 @@ import SnapKit
 import UIKit
 
 final class SearchView: UIView {
-    var searchController: UISearchController = {
+    let searchController: UISearchController = {
         let searchController = UISearchController(searchResultsController: nil)
         searchController.searchBar.placeholder = "게임, 웹, 스토리 등"
         searchController.searchBar.setValue("취소", forKey: "cancelButtonText")
