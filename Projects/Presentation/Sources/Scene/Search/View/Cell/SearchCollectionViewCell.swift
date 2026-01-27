@@ -111,7 +111,7 @@ final class SearchCollectionViewCell: UICollectionViewCell {
         appIconImageView.kf.setImage(with: URL(string: display.appIcon))
         titleLabel.text = display.name
         descriptionLabel.text = display.artistName
-        ratingCountLabel.text = "\(display.userRatingCount)"
+        ratingCountLabel.text = display.userRatingCount
 
         if !display.screenshotUrls.isEmpty {
             showThumbnailImages(urls: display.screenshotUrls)

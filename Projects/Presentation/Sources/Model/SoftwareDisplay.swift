@@ -4,7 +4,7 @@ struct SoftwareDisplay: Hashable {
     let appIcon: String
     let name: String
     let appRatingStar: Float
-    let userRatingCount: Int
+    let userRatingCount: String
     let genres: [String]
     let artistName: String
     let description: String
@@ -20,7 +20,7 @@ extension SoftwareDisplay {
         appIcon = entity.appIcon
         name = entity.name
         appRatingStar = entity.appRatingStar
-        userRatingCount = entity.userRatingCount
+        userRatingCount = SoftwareDisplay.sanitizeUserRatingCount(userRatingCount: entity.userRatingCount)
         genres = entity.genres
         artistName = entity.artistName
         description = entity.description
@@ -29,5 +29,25 @@ extension SoftwareDisplay {
         currentVersionReleaseDate = entity.currentVersionReleaseDate
         releaseNotes = entity.releaseNotes
         screenshotUrls = entity.screenshotUrls
+    }
+
+    private static func sanitizeUserRatingCount(userRatingCount: Int) -> String {
+        var result = ""
+        if userRatingCount >= 10000 {
+            result += "\(userRatingCount / 10000)"
+            if (userRatingCount % 10000) >= 1000 {
+                result += ".\((userRatingCount % 10000) / 1000)"
+            }
+            result += "만"
+        } else if userRatingCount >= 1000 {
+            result += "\(userRatingCount / 1000)"
+            if (userRatingCount % 1000) >= 100 {
+                result += ".\((userRatingCount % 1000) / 100)"
+            }
+            result += "천"
+        } else {
+            result += "\(userRatingCount)"
+        }
+        return result
     }
 }
