@@ -6,16 +6,19 @@ final class SearchViewModel: Reactor {
         case tapSearchBar
         case tapBackground
         case editSearchText(String)
+        case tapSearchResultButton(String)
     }
 
     enum Mutation {
         case updateIsSearchBarFocused(Bool)
         case fetchSoftwareWithKeyword([String])
+        case fetchSoftwareDisplay([SoftwareDisplay])
     }
 
     struct State {
         var isSearchBarFocused = false
         var searchedKeywords: [String] = []
+        var softwareDisplays: [SoftwareDisplay] = []
     }
 
     var initialState: State
@@ -48,9 +51,20 @@ final class SearchViewModel: Reactor {
                         return .fetchSoftwareWithKeyword(result.map(\.name))
                     }
                     .catch { _ in
-                        return .just(.fetchSoftwareWithKeyword([]))
+                        .just(.fetchSoftwareWithKeyword([]))
                     }
                 }
+        case .tapSearchResultButton(let keyword):
+            return Observable<Mutation>.fromAsync { [weak self] in
+                guard let self else { return .fetchSoftwareDisplay([]) }
+                let result = try await searchSoftwareUseCase.execute(keyword: keyword)
+                let displays = result.map { SoftwareDisplay(entity: $0) }
+                return .fetchSoftwareDisplay(displays)
+            }
+            .catch { _ in
+                // 오류 처리
+                .just(.fetchSoftwareDisplay([]))
+            }
         }
     }
 
@@ -61,7 +75,12 @@ final class SearchViewModel: Reactor {
             newState.isSearchBarFocused = value
         case .fetchSoftwareWithKeyword(let titles):
             newState.searchedKeywords = titles
+        case .fetchSoftwareDisplay(let displays):
+            newState.softwareDisplays = displays
+            newState.isSearchBarFocused = false
         }
         return newState
     }
 }
+
+//

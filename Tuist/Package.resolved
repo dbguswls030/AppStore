@@ -1,6 +1,15 @@
 {
-  "originHash" : "1061015e8b3a94e7a8b14f7aa97d80b4e162a60143434c350b9cc0b1988abca7",
+  "originHash" : "878422cbfac1ab9077460c0bb14e223d68c72e2477063d4e133715fcd57a7921",
   "pins" : [
+    {
+      "identity" : "kingfisher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/onevcat/Kingfisher",
+      "state" : {
+        "revision" : "d30a5fad881137e2267f96a8e3fc35c58999bb94",
+        "version" : "8.6.2"
+      }
+    },
     {
       "identity" : "reactorkit",
       "kind" : "remoteSourceControl",

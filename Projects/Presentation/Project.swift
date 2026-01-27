@@ -15,7 +15,8 @@ let project = Project(
                 .external(name: "RxSwift"),
                 .external(name: "RxCocoa"),
                 .external(name: "SnapKit"),
-                .external(name: "ReactorKit")
+                .external(name: "ReactorKit"),
+                .external(name: "Kingfisher")
             ]
         )
     ]

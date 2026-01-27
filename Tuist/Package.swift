@@ -21,5 +21,6 @@ let package = Package(
         .package(url: "https://github.com/SnapKit/SnapKit", exact: "5.7.1"),
         .package(url: "https://github.com/ReactorKit/ReactorKit", exact: "3.2.0"),
         .package(url: "https://github.com/ReactiveX/RxSwift", exact: "6.9.1"),
+        .package(url: "https://github.com/onevcat/Kingfisher", exact: "8.6.2")
     ]
 )

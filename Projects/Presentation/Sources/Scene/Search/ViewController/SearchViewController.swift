@@ -6,6 +6,12 @@ final class SearchViewController: UIViewController {
     private let searchView = SearchView()
     var disposeBag: DisposeBag
 
+    enum Section {
+        case main
+    }
+
+    private var dataSource: UICollectionViewDiffableDataSource<Section, SoftwareDisplay>?
+
     init(viewModel: SearchViewModel) {
         disposeBag = DisposeBag()
         super.init(nibName: nil, bundle: nil)
@@ -23,6 +29,7 @@ final class SearchViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        setDataSource()
     }
 }
 
@@ -35,17 +42,26 @@ extension SearchViewController: View {
     private func bindAction(reactor: SearchViewModel) {
         searchView.searchController.searchBar.rx.textDidBeginEditing
             .map { Reactor.Action.tapSearchBar }
-            .bind(to: reactor.action)
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(reactor.action)
             .disposed(by: disposeBag)
 
         searchView.tapGesture.rx.event
             .map { _ in Reactor.Action.tapBackground }
-            .bind(to: reactor.action)
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(reactor.action)
             .disposed(by: disposeBag)
 
-        searchView.searchController.searchBar.rx.text
-            .orEmpty
-            .map { Reactor.Action.editSearchText($0) }
+//        searchView.searchController.searchBar.rx.text
+//            .orEmpty
+//            .map { Reactor.Action.editSearchText($0) }
+//            .asDriver(onErrorDriveWith: .empty())
+//            .drive(reactor.action)
+//            .disposed(by: disposeBag)
+
+        searchView.searchController.searchBar.rx.searchButtonClicked
+            .withLatestFrom(searchView.searchController.searchBar.rx.text.orEmpty)
+            .map { Reactor.Action.tapSearchResultButton($0) }
             .asDriver(onErrorDriveWith: .empty())
             .drive(reactor.action)
             .disposed(by: disposeBag)
@@ -56,6 +72,14 @@ extension SearchViewController: View {
             .distinctUntilChanged()
             .asDriver(onErrorJustReturn: false)
             .drive(searchView.searchController.rx.isActive)
+            .disposed(by: disposeBag)
+
+        reactor.state.map(\.softwareDisplays)
+            .distinctUntilChanged()
+            .asDriver(onErrorJustReturn: [])
+            .drive { [weak self] in
+                self?.applySnapshot(items: $0)
+            }
             .disposed(by: disposeBag)
 
 //        reactor.state.map(\.searchedKeywords)
@@ -78,5 +102,22 @@ private extension SearchViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.searchController = searchView.searchController
         navigationItem.hidesSearchBarWhenScrolling = false
+    }
+
+    func setDataSource() {
+        dataSource = .init(collectionView: searchView.searchCollectionView) { collectionView, indexPath, item in
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: SearchCollectionViewCell.identifier, for: indexPath) as? SearchCollectionViewCell else { return UICollectionViewCell() }
+            cell.setDisplay(
+                display: item
+            )
+            return cell
+        }
+    }
+
+    func applySnapshot(items: [SoftwareDisplay]) {
+        var snapshot = NSDiffableDataSourceSnapshot<Section, SoftwareDisplay>()
+        snapshot.appendSections([.main])
+        snapshot.appendItems(items, toSection: .main)
+        dataSource?.apply(snapshot, animatingDifferences: false)
     }
 }

@@ -1,11 +1,12 @@
 import UIKit
 
-protocol BaseView where Self: UIView {
+protocol BaseView {
     func configure()
     func setAttributes()
     func setHierarchy()
     func setConstraints()
 }
+
 extension BaseView {
     func configure() {
         setAttributes()
