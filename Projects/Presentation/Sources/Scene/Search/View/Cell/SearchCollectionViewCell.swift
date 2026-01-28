@@ -17,7 +17,6 @@ final class SearchCollectionViewCell: UICollectionViewCell {
         let stackView = UIStackView()
         stackView.axis = .vertical
         stackView.spacing = 4
-        stackView.distribution = .fill
         return stackView
     }()
 
@@ -35,7 +34,15 @@ final class SearchCollectionViewCell: UICollectionViewCell {
         return label
     }()
 
-//    private let ratingStar
+    private let ratingStackView: UIStackView = {
+        let stackView = UIStackView()
+        stackView.axis = .horizontal
+        stackView.alignment = .center
+        stackView.spacing = 4
+        return stackView
+    }()
+
+    private let ratingStarView = RatingStarStackView()
 
     private let ratingCountLabel: UILabel = {
         let label = UILabel()
@@ -112,6 +119,7 @@ final class SearchCollectionViewCell: UICollectionViewCell {
         titleLabel.text = display.name
         descriptionLabel.text = display.artistName
         ratingCountLabel.text = display.userRatingCount
+        ratingStarView.setRating(rating: display.appRatingStar)
 
         if !display.screenshotUrls.isEmpty {
             showThumbnailImages(urls: display.screenshotUrls)
@@ -185,9 +193,16 @@ extension SearchCollectionViewCell: BaseView {
         [
             titleLabel,
             descriptionLabel,
-            ratingCountLabel
+            ratingStackView
         ].forEach {
             infoStackView.addArrangedSubview($0)
+        }
+
+        [
+            ratingStarView,
+            ratingCountLabel
+        ].forEach {
+            ratingStackView.addArrangedSubview($0)
         }
     }
 
@@ -209,6 +224,11 @@ extension SearchCollectionViewCell: BaseView {
             make.directionalVerticalEdges.equalToSuperview().inset(16)
             make.leading.equalTo(appIconImageView.snp.trailing).offset(12)
             make.trailing.equalTo(downloadButton.snp.leading).offset(-12)
+        }
+
+        ratingStarView.snp.makeConstraints { make in
+            make.height.equalTo(15)
+            make.width.equalTo(ratingStarView.snp.height).multipliedBy(3)
         }
     }
 }
