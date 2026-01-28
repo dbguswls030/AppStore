@@ -19,10 +19,20 @@ final class SearchCoordinator: Coordinator {
         showSearch()
     }
 }
+
 private extension SearchCoordinator {
     func showSearch() {
-        let viewModel = SearchViewModel(searchSoftwareUseCase: diContainer.makeSearchSoftwareUseCase())
-        let vc = SearchViewController(viewModel: viewModel)
+        let reactor = SearchReactor(searchSoftwareUseCase: diContainer.makeSearchSoftwareUseCase())
+        reactor.showDetail = { [weak self] display in
+            self?.showSearchDetail(display: display)
+        }
+        let vc = SearchViewController(reactor: reactor)
         navigationController.setViewControllers([vc], animated: false)
+    }
+
+    func showSearchDetail(display: SoftwareDisplay) {
+        let reactor = SearchDetailReactor(softwareDisplay: display)
+        let vc = SearchDetailViewController(reactor: reactor)
+        navigationController.pushViewController(vc, animated: true)
     }
 }

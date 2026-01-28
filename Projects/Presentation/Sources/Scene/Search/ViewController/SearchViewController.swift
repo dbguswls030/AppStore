@@ -12,10 +12,10 @@ final class SearchViewController: UIViewController {
 
     private var dataSource: UICollectionViewDiffableDataSource<Section, SoftwareDisplay>?
 
-    init(viewModel: SearchViewModel) {
+    init(reactor: SearchReactor) {
         disposeBag = DisposeBag()
         super.init(nibName: nil, bundle: nil)
-        self.reactor = viewModel
+        self.reactor = reactor
     }
 
     required init?(coder: NSCoder) {
@@ -34,12 +34,12 @@ final class SearchViewController: UIViewController {
 }
 
 extension SearchViewController: View {
-    func bind(reactor: SearchViewModel) {
+    func bind(reactor: SearchReactor) {
         bindAction(reactor: reactor)
         bindState(reactor: reactor)
     }
 
-    private func bindAction(reactor: SearchViewModel) {
+    private func bindAction(reactor: SearchReactor) {
         searchView.searchController.searchBar.rx.textDidBeginEditing
             .map { Reactor.Action.tapSearchBar }
             .asDriver(onErrorDriveWith: .empty())
@@ -59,9 +59,15 @@ extension SearchViewController: View {
             .asDriver(onErrorDriveWith: .empty())
             .drive(reactor.action)
             .disposed(by: disposeBag)
+
+        searchView.searchCollectionView.rx.itemSelected
+            .map { Reactor.Action.tapSearchResultItem($0) }
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(reactor.action)
+            .disposed(by: disposeBag)
     }
 
-    private func bindState(reactor: SearchViewModel) {
+    private func bindState(reactor: SearchReactor) {
         reactor.state.map(\.isSearchBarFocused)
             .distinctUntilChanged()
             .filter { !$0 }

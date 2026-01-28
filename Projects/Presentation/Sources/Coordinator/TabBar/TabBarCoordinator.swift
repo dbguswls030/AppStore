@@ -46,6 +46,7 @@ private extension TabBarCoordinator {
             tag: item.tag
         )
         navigationController.tabBarItem = tabBarItem
+        navigationController.navigationBar.tintColor = .systemBlue
         navigationController.setNavigationBarHidden(false, animated: false)
         return navigationController
     }

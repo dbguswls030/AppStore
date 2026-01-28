@@ -1,11 +1,13 @@
 import Domain
+import Foundation
 import ReactorKit
 
-final class SearchViewModel: Reactor {
+final class SearchReactor: Reactor {
     enum Action {
         case tapSearchBar
         case editSearchText(String)
         case tapSearchResultButton(String)
+        case tapSearchResultItem(IndexPath)
     }
 
     enum Mutation {
@@ -21,6 +23,7 @@ final class SearchViewModel: Reactor {
     }
 
     var initialState: State
+    var showDetail: ((SoftwareDisplay) -> Void)?
 
     private let searchSoftwareUseCase: SearchSoftwareUseCase
 
@@ -61,6 +64,9 @@ final class SearchViewModel: Reactor {
                 // 오류 처리
                 .just(.fetchSoftwareDisplay([]))
             }
+        case .tapSearchResultItem(let index):
+            showDetail?(currentState.softwareDisplays[index.item])
+            return .empty()
         }
     }
 
@@ -78,5 +84,3 @@ final class SearchViewModel: Reactor {
         return newState
     }
 }
-
-//
