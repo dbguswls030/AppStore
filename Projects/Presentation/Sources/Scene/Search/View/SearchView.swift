@@ -10,8 +10,6 @@ final class SearchView: UIView {
         return searchController
     }()
 
-    let tapGesture = UITapGestureRecognizer()
-
     lazy var searchCollectionView: UICollectionView = {
         let layout = createLayout()
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
@@ -33,7 +31,6 @@ final class SearchView: UIView {
 extension SearchView: BaseView {
     func setAttributes() {
         backgroundColor = .systemBackground
-        addGestureRecognizer(tapGesture)
     }
 
     func setHierarchy() {

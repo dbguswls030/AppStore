@@ -46,12 +46,6 @@ extension SearchViewController: View {
             .drive(reactor.action)
             .disposed(by: disposeBag)
 
-        searchView.tapGesture.rx.event
-            .map { _ in Reactor.Action.tapBackground }
-            .asDriver(onErrorDriveWith: .empty())
-            .drive(reactor.action)
-            .disposed(by: disposeBag)
-
 //        searchView.searchController.searchBar.rx.text
 //            .orEmpty
 //            .map { Reactor.Action.editSearchText($0) }
@@ -70,8 +64,11 @@ extension SearchViewController: View {
     private func bindState(reactor: SearchViewModel) {
         reactor.state.map(\.isSearchBarFocused)
             .distinctUntilChanged()
+            .filter { !$0 }
             .asDriver(onErrorJustReturn: false)
-            .drive(searchView.searchController.rx.isActive)
+            .drive { [weak self] _ in
+                self?.searchView.searchController.searchBar.resignFirstResponder()
+            }
             .disposed(by: disposeBag)
 
         reactor.state.map(\.softwareDisplays)
@@ -98,6 +95,7 @@ private extension SearchViewController {
     }
 
     func setAttributes() {
+        definesPresentationContext = true
         navigationItem.title = "검색"
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.searchController = searchView.searchController

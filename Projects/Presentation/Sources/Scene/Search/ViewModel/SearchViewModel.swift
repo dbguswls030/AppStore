@@ -4,7 +4,6 @@ import ReactorKit
 final class SearchViewModel: Reactor {
     enum Action {
         case tapSearchBar
-        case tapBackground
         case editSearchText(String)
         case tapSearchResultButton(String)
     }
@@ -32,9 +31,6 @@ final class SearchViewModel: Reactor {
 
     func mutate(action: Action) -> Observable<Mutation> {
         switch action {
-        case .tapBackground:
-            guard currentState.isSearchBarFocused != false else { return .empty() }
-            return .just(.updateIsSearchBarFocused(false))
         case .tapSearchBar:
             guard currentState.isSearchBarFocused != true else { return .empty() }
             return .just(.updateIsSearchBarFocused(true))
