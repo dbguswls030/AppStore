@@ -29,7 +29,6 @@ final class SearchViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        setDataSource()
     }
 }
 
@@ -98,6 +97,7 @@ extension SearchViewController: View {
 private extension SearchViewController {
     func configure() {
         setAttributes()
+        setDataSource()
     }
 
     func setAttributes() {

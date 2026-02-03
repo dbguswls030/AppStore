@@ -27,7 +27,7 @@ final class SearchCollectionViewCell: UICollectionViewCell {
         return label
     }()
 
-    private let descriptionLabel: UILabel = {
+    private let subTitleLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 13, weight: .regular)
         label.textColor = .secondaryLabel
@@ -117,7 +117,7 @@ final class SearchCollectionViewCell: UICollectionViewCell {
     func setDisplay(display: SoftwareDisplay) {
         appIconImageView.kf.setImage(with: URL(string: display.appIcon))
         titleLabel.text = display.name
-        descriptionLabel.text = display.artistName
+        subTitleLabel.text = display.artistName
         ratingCountLabel.text = display.userRatingCount
         ratingStarView.setRating(rating: display.appRatingStar)
 
@@ -192,7 +192,7 @@ extension SearchCollectionViewCell: BaseView {
 
         [
             titleLabel,
-            descriptionLabel,
+            subTitleLabel,
             ratingStackView
         ].forEach {
             infoStackView.addArrangedSubview($0)
