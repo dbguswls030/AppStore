@@ -5,6 +5,8 @@ import ReactorKit
 final class SearchReactor: Reactor {
     enum Action {
         case tapSearchBar
+        case clearSearchBar
+        case tapSearchBarcancelButtonClicked
         case editSearchText(String)
         case tapSearchResultButton(String)
         case tapSearchResultItem(IndexPath)
@@ -12,13 +14,12 @@ final class SearchReactor: Reactor {
 
     enum Mutation {
         case updateIsSearchBarFocused(Bool)
-        case fetchSoftwareWithKeyword([String])
-        case fetchSoftwareDisplay([SoftwareDisplay])
+        case updateSoftwareWithKeyword([String])
+        case updateSoftwareDisplay([SoftwareDisplay])
     }
 
     struct State {
         var isSearchBarFocused = false
-        var isShowSearchTableView = false
         var searchedKeywords: [String] = []
         var softwareDisplays: [SoftwareDisplay] = []
     }
@@ -27,9 +28,17 @@ final class SearchReactor: Reactor {
     var showDetail: ((SoftwareDisplay) -> Void)?
 
     private let searchSoftwareUseCase: SearchSoftwareUseCase
+    private let saveSearchKeywordUseCase: SaveSearchKeywordUseCase
+    private let fetchSearchedKeywordsUseCase: FetchSearchedKeywordsUseCase
 
-    init(searchSoftwareUseCase: SearchSoftwareUseCase) {
+    init(
+        searchSoftwareUseCase: SearchSoftwareUseCase,
+        saveSearchKeywordUseCase: SaveSearchKeywordUseCase,
+        fetchSearchedKeywordsUseCase: FetchSearchedKeywordsUseCase
+    ) {
         self.searchSoftwareUseCase = searchSoftwareUseCase
+        self.saveSearchKeywordUseCase = saveSearchKeywordUseCase
+        self.fetchSearchedKeywordsUseCase = fetchSearchedKeywordsUseCase
         initialState = State()
     }
 
@@ -38,32 +47,38 @@ final class SearchReactor: Reactor {
         case .tapSearchBar:
             guard currentState.isSearchBarFocused != true else { return .empty() }
             return .just(.updateIsSearchBarFocused(true))
+        case .clearSearchBar:
+            let searchedKeywords = fetchSearchedKeywordsUseCase.execute()
+            return .just(.updateSoftwareWithKeyword(searchedKeywords))
+        case .tapSearchBarcancelButtonClicked:
+            return .just(.updateIsSearchBarFocused(false))
         case .editSearchText(let keyword):
             return Observable.just(keyword)
                 .debounce(.microseconds(300), scheduler: MainScheduler.instance)
                 .flatMapLatest { [weak self] debouncedKeyword -> Observable<Mutation> in
                     guard let self else { return .empty() }
                     if debouncedKeyword.isEmpty {
-                        return .just(.fetchSoftwareWithKeyword([]))
+                        return .just(.updateSoftwareWithKeyword([]))
                     }
                     return Observable<Mutation>.fromAsync {
                         let result = try await self.searchSoftwareUseCase.execute(keyword: debouncedKeyword)
-                        return .fetchSoftwareWithKeyword(result.map(\.name))
+                        return .updateSoftwareWithKeyword(result.map(\.name))
                     }
                     .catch { _ in
-                        .just(.fetchSoftwareWithKeyword([]))
+                        .just(.updateSoftwareWithKeyword([]))
                     }
                 }
         case .tapSearchResultButton(let keyword):
+            saveSearchKeywordUseCase.execute(keyword: keyword)
             return Observable<Mutation>.fromAsync { [weak self] in
-                guard let self else { return .fetchSoftwareDisplay([]) }
+                guard let self else { return .updateSoftwareDisplay([]) }
                 let result = try await searchSoftwareUseCase.execute(keyword: keyword)
                 let displays = result.map { SoftwareDisplay(entity: $0) }
-                return .fetchSoftwareDisplay(displays)
+                return .updateSoftwareDisplay(displays)
             }
             .catch { _ in
                 // 오류 처리
-                .just(.fetchSoftwareDisplay([]))
+                .just(.updateSoftwareDisplay([]))
             }
         case .tapSearchResultItem(let index):
             showDetail?(currentState.softwareDisplays[index.item])
@@ -76,11 +91,12 @@ final class SearchReactor: Reactor {
         switch mutation {
         case .updateIsSearchBarFocused(let value):
             newState.isSearchBarFocused = value
-        case .fetchSoftwareWithKeyword(let titles):
+        case .updateSoftwareWithKeyword(let titles):
             newState.searchedKeywords = titles
-        case .fetchSoftwareDisplay(let displays):
+        case .updateSoftwareDisplay(let displays):
             newState.softwareDisplays = displays
             newState.isSearchBarFocused = false
+            newState.searchedKeywords.removeAll()
         }
         return newState
     }

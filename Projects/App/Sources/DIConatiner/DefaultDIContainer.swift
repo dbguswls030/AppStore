@@ -12,8 +12,20 @@ final class DefaultDIContainer: DIContainer {
     }
 
     func makeSearchSoftwareUseCase() -> SearchSoftwareUseCase {
-        let repository = dataFactory.makeDefaultSoftRepository()
+        let repository = dataFactory.makeSoftRepository()
         let useCase = domainFactory.makeSearchSoftwareUseCase(repository: repository)
+        return useCase
+    }
+
+    func makeSaveSearchKeywordUseCase() -> SaveSearchKeywordUseCase {
+        let repository = dataFactory.makeSearchKeywordRepository()
+        let useCase = domainFactory.makeSaveSearchKeywordUseCase(repository: repository)
+        return useCase
+    }
+
+    func makeFetchSearchedKeywordsUseCase() -> FetchSearchedKeywordsUseCase {
+        let repository = dataFactory.makeSearchKeywordRepository()
+        let useCase = domainFactory.makeFetchSearchedKeywordsUseCase(repository: repository)
         return useCase
     }
 }

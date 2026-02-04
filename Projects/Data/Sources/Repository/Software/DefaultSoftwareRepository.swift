@@ -2,17 +2,17 @@ import Domain
 import Foundation
 
 final class DefaultSoftwareRepository: SoftwareRepository {
-    let service: NetworkService
+    private let networkService: NetworkService
 
-    init(service: NetworkService) {
-        self.service = service
+    init(networkService: NetworkService) {
+        self.networkService = networkService
     }
 
     func fetchSearchResult(keyword: String) async throws -> [SoftwareEntity] {
-        guard let response: SoftwareDTOs = try await service.request(ItunesAPI.fetchSearchResult(keyword: keyword)) else {
-            print("repository error")
+        guard let response: SoftwareDTOs = try await networkService.request(ItunesAPI.fetchSearchResult(keyword: keyword)) else {
             throw NetworkError.decodingError
         }
+
         return response.results.map {
             $0.toEntity()
         }

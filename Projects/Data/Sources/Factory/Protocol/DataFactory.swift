@@ -1,5 +1,6 @@
 import Domain
 
 public protocol DataFactory {
-    func makeDefaultSoftRepository() -> SoftwareRepository
+    func makeSoftRepository() -> SoftwareRepository
+    func makeSearchKeywordRepository() -> SearchKeywordRepository
 }

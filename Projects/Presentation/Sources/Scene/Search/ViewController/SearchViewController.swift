@@ -47,7 +47,17 @@ extension SearchViewController: View {
 
         searchView.searchController.searchBar.rx.text
             .orEmpty
+            .filter { !$0.isEmpty }
+            .distinctUntilChanged()
             .map { Reactor.Action.editSearchText($0) }
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(reactor.action)
+            .disposed(by: disposeBag)
+
+        searchView.searchController.searchBar.rx.text
+            .orEmpty
+            .filter { $0.isEmpty }
+            .map { _ in Reactor.Action.clearSearchBar }
             .asDriver(onErrorDriveWith: .empty())
             .drive(reactor.action)
             .disposed(by: disposeBag)
@@ -70,8 +80,14 @@ extension SearchViewController: View {
             .asDriver(onErrorDriveWith: .empty())
             .drive { [weak self] keyword in
                 reactor.action.onNext(.tapSearchResultButton(keyword))
-                self?.searchView.searchController.searchBar.rx.text.onNext(keyword)
+                self?.searchView.searchController.searchBar.text = keyword
             }
+            .disposed(by: disposeBag)
+
+        searchView.searchController.searchBar.rx.cancelButtonClicked
+            .map { Reactor.Action.tapSearchBarcancelButtonClicked }
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(reactor.action)
             .disposed(by: disposeBag)
     }
 

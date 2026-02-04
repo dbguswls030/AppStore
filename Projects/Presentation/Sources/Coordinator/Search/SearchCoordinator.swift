@@ -22,7 +22,11 @@ final class SearchCoordinator: Coordinator {
 
 private extension SearchCoordinator {
     func showSearch() {
-        let reactor = SearchReactor(searchSoftwareUseCase: diContainer.makeSearchSoftwareUseCase())
+        let reactor = SearchReactor(
+            searchSoftwareUseCase: diContainer.makeSearchSoftwareUseCase(),
+            saveSearchKeywordUseCase: diContainer.makeSaveSearchKeywordUseCase(),
+            fetchSearchedKeywordsUseCase: diContainer.makeFetchSearchedKeywordsUseCase()
+        )
         reactor.showDetail = { [weak self] display in
             self?.showSearchDetail(display: display)
         }
