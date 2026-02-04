@@ -83,7 +83,10 @@ extension SearchViewController: View {
         searchView.searchController.searchBar.rx.cancelButtonClicked
             .map { Reactor.Action.tapSearchBarcancelButtonClicked }
             .asDriver(onErrorDriveWith: .empty())
-            .drive(reactor.action)
+            .drive { [weak self] in
+                self?.searchView.searchController.searchBar.text = nil
+                reactor.action.onNext($0)
+            }
             .disposed(by: disposeBag)
     }
 
