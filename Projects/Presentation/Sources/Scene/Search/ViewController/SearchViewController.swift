@@ -47,17 +47,13 @@ extension SearchViewController: View {
 
         searchView.searchController.searchBar.rx.text
             .orEmpty
-            .filter { !$0.isEmpty }
-            .distinctUntilChanged()
-            .map { Reactor.Action.editSearchText($0) }
-            .asDriver(onErrorDriveWith: .empty())
-            .drive(reactor.action)
-            .disposed(by: disposeBag)
-
-        searchView.searchController.searchBar.rx.text
-            .orEmpty
-            .filter { $0.isEmpty }
-            .map { _ in Reactor.Action.clearSearchBar }
+            .map {
+                if $0.isEmpty {
+                    Reactor.Action.emptySearchBarText
+                } else {
+                    Reactor.Action.editSearchText($0)
+                }
+            }
             .asDriver(onErrorDriveWith: .empty())
             .drive(reactor.action)
             .disposed(by: disposeBag)

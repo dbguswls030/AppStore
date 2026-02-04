@@ -5,7 +5,7 @@ import ReactorKit
 final class SearchReactor: Reactor {
     enum Action {
         case tapSearchBar
-        case clearSearchBar
+        case emptySearchBarText
         case tapSearchBarcancelButtonClicked
         case editSearchText(String)
         case tapSearchResultButton(String)
@@ -47,7 +47,7 @@ final class SearchReactor: Reactor {
         case .tapSearchBar:
             guard currentState.isSearchBarFocused != true else { return .empty() }
             return .just(.updateIsSearchBarFocused(true))
-        case .clearSearchBar:
+        case .emptySearchBarText:
             let searchedKeywords = fetchSearchedKeywordsUseCase.execute()
             return .just(.updateSoftwareWithKeyword(searchedKeywords))
         case .tapSearchBarcancelButtonClicked:
