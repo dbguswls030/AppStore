@@ -5,6 +5,7 @@ import UIKit
 final class SearchDetailView: UIView {
     private let scrollView: UIScrollView = {
         let scrollView = UIScrollView()
+        scrollView.isScrollEnabled = true
         return scrollView
     }()
 
@@ -61,6 +62,22 @@ final class SearchDetailView: UIView {
         return collectionView
     }()
 
+    private let descriptionLabel: UILabel = {
+        let label = UILabel()
+        label.font = .systemFont(ofSize: 16)
+        label.numberOfLines = 3
+        label.textColor = .label
+        return label
+    }()
+
+    let moreButton: UIButton = {
+        let button = UIButton()
+        button.setTitle("더보기", for: .normal)
+        button.setTitleColor(.systemBlue, for: .normal)
+        button.backgroundColor = .systemBackground
+        return button
+    }()
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         configure()
@@ -70,20 +87,33 @@ final class SearchDetailView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    func setDisplay(appIcon: String, title: String, subTitle: String) {
+    func setDisplay(
+        appIcon: String,
+        title: String,
+        subTitle: String,
+        description: String
+    ) {
         appIconImageView.kf.setImage(with: URL(string: appIcon))
         titleLabel.text = title
         subTitleLabel.text = subTitle
+        descriptionLabel.text = description
     }
 
-    private func createLayout(section: SearchDetailSection) -> NSCollectionLayoutSection {
+    func tapMoreButton() {
+        descriptionLabel.numberOfLines = 0
+        moreButton.isHidden = true
+    }
+}
+
+private extension SearchDetailView {
+    func createLayout(section: SearchDetailSection) -> NSCollectionLayoutSection {
         switch section {
 //        case .info: makeInfoLayout()
         case .thumbnail: makeThumbnailLayout()
         }
     }
 
-    private func makeInfoLayout() -> NSCollectionLayoutSection {
+    func makeInfoLayout() -> NSCollectionLayoutSection {
         let itemSize = NSCollectionLayoutSize(
             widthDimension: .fractionalWidth(1.0),
             heightDimension: .fractionalHeight(1.0)
@@ -115,7 +145,7 @@ final class SearchDetailView: UIView {
 
         let groupSize = NSCollectionLayoutSize(
             widthDimension: .fractionalWidth(0.57),
-            heightDimension: .fractionalHeight(0.8)
+            heightDimension: .fractionalHeight(1)
         )
 
         let group = NSCollectionLayoutGroup.horizontal(
@@ -130,6 +160,7 @@ final class SearchDetailView: UIView {
         return section
     }
 }
+
 extension SearchDetailView: BaseView {
     func setAttributes() {
         backgroundColor = .systemBackground
@@ -147,7 +178,9 @@ extension SearchDetailView: BaseView {
             appIconImageView,
             infoStackView,
             downloadButton,
-            collectionView
+            collectionView,
+            descriptionLabel,
+            moreButton
         ].forEach {
             containerView.addSubview($0)
         }
@@ -190,8 +223,17 @@ extension SearchDetailView: BaseView {
         collectionView.snp.makeConstraints { make in
             make.top.equalTo(downloadButton.snp.bottom).offset(16)
             make.directionalHorizontalEdges.equalToSuperview()
-            make.height.equalTo(600)
-            make.bottom.equalToSuperview()
+            make.height.equalTo(400)
+        }
+
+        descriptionLabel.snp.makeConstraints { make in
+            make.top.equalTo(collectionView.snp.bottom).offset(16)
+            make.directionalHorizontalEdges.equalToSuperview().inset(32)
+        }
+
+        moreButton.snp.makeConstraints { make in
+            make.trailing.bottom.equalTo(descriptionLabel)
+            make.bottom.equalTo(containerView.snp.bottom).offset(-16)
         }
     }
 }

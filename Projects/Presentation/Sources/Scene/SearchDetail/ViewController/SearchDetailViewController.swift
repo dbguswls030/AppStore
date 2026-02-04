@@ -48,7 +48,13 @@ extension SearchDetailViewController: View {
         bindState(reactor: reactor)
     }
 
-    private func bindAction(reactor: SearchDetailReactor) {}
+    private func bindAction(reactor: SearchDetailReactor) {
+        searchDetailView.moreButton.rx.tap
+            .bind { [weak self] in
+                self?.searchDetailView.tapMoreButton()
+            }
+            .disposed(by: disposeBag)
+    }
 
     private func bindState(reactor: SearchDetailReactor) {
         reactor.state.map(\.softwareDisplay)
@@ -57,7 +63,8 @@ extension SearchDetailViewController: View {
                 self?.searchDetailView.setDisplay(
                     appIcon: $0.appIcon,
                     title: $0.name,
-                    subTitle: $0.artistName
+                    subTitle: $0.artistName,
+                    description: $0.description
                 )
             }
             .disposed(by: disposeBag)
