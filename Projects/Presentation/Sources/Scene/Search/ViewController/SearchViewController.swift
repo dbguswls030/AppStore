@@ -45,12 +45,12 @@ extension SearchViewController: View {
             .drive(reactor.action)
             .disposed(by: disposeBag)
 
-//        searchView.searchController.searchBar.rx.text
-//            .orEmpty
-//            .map { Reactor.Action.editSearchText($0) }
-//            .asDriver(onErrorDriveWith: .empty())
-//            .drive(reactor.action)
-//            .disposed(by: disposeBag)
+        searchView.searchController.searchBar.rx.text
+            .orEmpty
+            .map { Reactor.Action.editSearchText($0) }
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(reactor.action)
+            .disposed(by: disposeBag)
 
         searchView.searchController.searchBar.rx.searchButtonClicked
             .withLatestFrom(searchView.searchController.searchBar.rx.text.orEmpty)
@@ -64,16 +64,32 @@ extension SearchViewController: View {
             .asDriver(onErrorDriveWith: .empty())
             .drive(reactor.action)
             .disposed(by: disposeBag)
+
+        searchView.tableView.rx.modelSelected(String.self)
+            .map { $0 }
+            .asDriver(onErrorDriveWith: .empty())
+            .drive { [weak self] keyword in
+                reactor.action.onNext(.tapSearchResultButton(keyword))
+                self?.searchView.searchController.searchBar.rx.text.onNext(keyword)
+            }
+            .disposed(by: disposeBag)
     }
 
     private func bindState(reactor: SearchReactor) {
         reactor.state.map(\.isSearchBarFocused)
             .distinctUntilChanged()
             .filter { !$0 }
-            .asDriver(onErrorJustReturn: false)
+            .asDriver(onErrorDriveWith: .empty())
             .drive { [weak self] _ in
                 self?.searchView.searchController.searchBar.resignFirstResponder()
             }
+            .disposed(by: disposeBag)
+
+        reactor.state.map(\.isSearchBarFocused)
+            .distinctUntilChanged()
+            .map { !$0 }
+            .asDriver(onErrorDriveWith: .empty())
+            .drive(searchView.tableView.rx.isHidden)
             .disposed(by: disposeBag)
 
         reactor.state.map(\.softwareDisplays)
@@ -84,13 +100,17 @@ extension SearchViewController: View {
             }
             .disposed(by: disposeBag)
 
-//        reactor.state.map(\.searchedKeywords)
-//            .distinctUntilChanged()
-//            .asDriver(onErrorJustReturn: [])
-//            .drive {
-//                print($0)
-//            }
-//            .disposed(by: disposeBag)
+        reactor.state.map(\.searchedKeywords)
+            .distinctUntilChanged()
+            .bind(
+                to: searchView.tableView.rx.items(
+                    cellIdentifier: SearchTableViewCell.identifier,
+                    cellType: SearchTableViewCell.self
+                )
+            ) { _, item, cell in
+                cell.setDisplay(appName: item)
+            }
+            .disposed(by: disposeBag)
     }
 }
 

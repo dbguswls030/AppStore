@@ -18,6 +18,7 @@ final class SearchReactor: Reactor {
 
     struct State {
         var isSearchBarFocused = false
+        var isShowSearchTableView = false
         var searchedKeywords: [String] = []
         var softwareDisplays: [SoftwareDisplay] = []
     }

@@ -18,6 +18,13 @@ final class SearchView: UIView {
         return collectionView
     }()
 
+    let tableView: UITableView = {
+        let tableView = UITableView(frame: .zero, style: .plain)
+        tableView.register(SearchTableViewCell.self, forCellReuseIdentifier: SearchTableViewCell.identifier)
+        tableView.keyboardDismissMode = .onDrag
+        return tableView
+    }()
+
     override init(frame: CGRect) {
         super.init(frame: .zero)
         configure()
@@ -34,11 +41,20 @@ extension SearchView: BaseView {
     }
 
     func setHierarchy() {
-        addSubview(searchCollectionView)
+        [
+            searchCollectionView,
+            tableView
+        ].forEach {
+            addSubview($0)
+        }
     }
 
     func setConstraints() {
         searchCollectionView.snp.makeConstraints { make in
+            make.edges.equalTo(safeAreaLayoutGuide)
+        }
+
+        tableView.snp.makeConstraints { make in
             make.edges.equalTo(safeAreaLayoutGuide)
         }
     }
